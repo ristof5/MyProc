@@ -30,10 +30,10 @@
             @if (CurrentUser.IsInRole(RoleNames.Master))
             {
                 <div class="app-nav-label mt-3">Administration</div>
-                <span class="app-nav-link disabled-soon" title="Akan hadir di Langkah 4B">
+                <a asp-controller="Users" asp-action="Index"
+                   class="app-nav-link @(currentController == "Users" ? "active" : "")">
                     <span>User Management</span>
-                    <span class="wise-caption">4B</span>
-                </span>
+                </a>
                 <span class="app-nav-link disabled-soon" title="Akan hadir di Tahap 1B / Fase 2">
                     <span>Master Vendor</span>
                     <span class="wise-caption">1B</span>

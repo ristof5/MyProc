@@ -17,33 +17,39 @@
 {
     <div class="row g-3 mb-4">
         <div class="col-md-4">
-            <div class="wise-card h-100">
-                <div class="wise-caption mb-1">Total Internal Users</div>
-                <div class="h2 wise-display-title tabular-nums mb-0">@Model.TotalInternalUsers</div>
-            </div>
+            <a asp-controller="Users" asp-action="Index" class="text-decoration-none text-reset">
+                <div class="wise-card h-100">
+                    <div class="wise-caption mb-1">Total Internal Users</div>
+                    <div class="h2 wise-display-title tabular-nums mb-2">@Model.TotalInternalUsers</div>
+                    <span class="small fw-semibold text-dark">Kelola User &rarr;</span>
+                </div>
+            </a>
         </div>
         <div class="col-md-4">
-            <div class="wise-card h-100">
-                <div class="wise-caption mb-1">Menunggu Persetujuan (Pending)</div>
-                <div class="h2 wise-display-title tabular-nums mb-2">@Model.PendingUsersCount</div>
-                <span class="wise-badge wise-badge-pending">PENDING</span>
-            </div>
+            <a asp-controller="Users" asp-action="Index" asp-route-status="@UserStatus.PENDING" class="text-decoration-none text-reset">
+                <div class="wise-card h-100">
+                    <div class="wise-caption mb-1">Menunggu Persetujuan (Pending)</div>
+                    <div class="h2 wise-display-title tabular-nums mb-2">@Model.PendingUsersCount</div>
+                    <span class="wise-badge wise-badge-pending">PENDING</span>
+                </div>
+            </a>
         </div>
         <div class="col-md-4">
-            <div class="wise-card h-100">
-                <div class="wise-caption mb-1">User Aktif</div>
-                <div class="h2 wise-display-title tabular-nums mb-2">@Model.ActiveUsersCount</div>
-                <span class="wise-badge wise-badge-active">ACTIVE</span>
-            </div>
+            <a asp-controller="Users" asp-action="Index" asp-route-status="@UserStatus.ACTIVE" class="text-decoration-none text-reset">
+                <div class="wise-card h-100">
+                    <div class="wise-caption mb-1">User Aktif</div>
+                    <div class="h2 wise-display-title tabular-nums mb-2">@Model.ActiveUsersCount</div>
+                    <span class="wise-badge wise-badge-active">ACTIVE</span>
+                </div>
+            </a>
         </div>
     </div>
 }
 
 <div class="wise-card">
-    <h2 class="h5 wise-section-title mb-2">Tahap 1A — Fondasi Autentikasi Aktif</h2>
+    <h2 class="h5 wise-section-title mb-2">Tahap 1A — User Management &amp; Autentikasi Aktif</h2>
     <p class="wise-body-muted small mb-0">
-        Halaman ini adalah dashboard internal sementara untuk memverifikasi alur login, Cookie Claims,
-        dan pemisahan menu berdasarkan role (<code>Master</code>, <code>User</code>, <code>Purchasing</code>).
-        Pada langkah berikutnya (<strong>4B</strong>), kita akan menambahkan modul penuh <strong>User Management &amp; Approval</strong> untuk role <code>Master</code>.
+        Portal internal siap digunakan untuk login, pendaftaran akun baru (<code>PENDING</code>),
+        persetujuan oleh Super Administrator (<code>Master</code>), serta manajemen user internal.
     </p>
 </div>
