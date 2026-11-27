@@ -1,0 +1,13 @@
+@{
+    Layout = "_LayoutAuth";
+    ViewData["Title"] = "Akses Ditolak";
+}
+
+<div class="wise-card auth-card text-center">
+    <span class="wise-badge wise-badge-reject mb-3">403 — Access Denied</span>
+    <h1 class="h3 wise-display-title mb-2">Akses Ditolak</h1>
+    <p class="wise-body-muted small mb-4">
+        Role akun Anda tidak memiliki izin untuk membuka halaman ini.
+    </p>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-wise-primary">Kembali ke Beranda</a>
+</div>

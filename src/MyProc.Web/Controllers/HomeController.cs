@@ -1,14 +1,26 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using MyProc.Web.Domain.Enums;
 using MyProc.Web.Models;
+using MyProc.Web.Services.Interfaces;
 
 namespace MyProc.Web.Controllers;
 
-public class HomeController : Controller
+public class HomeController(ICurrentUserService currentUser) : Controller
 {
     public IActionResult Index()
     {
-        return View();
+        if (!currentUser.IsAuthenticated)
+        {
+            return RedirectToAction("Login", "Auth");
+        }
+
+        if (currentUser.IsInRole(RoleNames.Vendor))
+        {
+            return RedirectToAction("AccessDenied", "Auth");
+        }
+
+        return RedirectToAction("Index", "Dashboard");
     }
 
     public IActionResult Privacy()
