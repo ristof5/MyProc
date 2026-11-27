@@ -84,9 +84,9 @@ Menyimpan seluruh pengguna internal perusahaan (`Master`, `User`, `Purchasing`) 
 | `email` | `varchar(255)` (Unique) | Credential login internal (disimpan lowercase & trim) |
 | `first_name` | `varchar(100)` | Nama depan |
 | `last_name` | `varchar(100)` | Nama belakang |
-| `site` | `varchar(100)` | Lokasi / cabang kerja |
-| `department` | `varchar(100)` | Departemen / divisi pengguna |
-| `position` | `varchar(100)` | Jabatan (mis. Staff, Buyer, Manager) |
+| `site` | `varchar(100)` (nullable) | Lokasi / cabang kerja (opsional, tidak wajib jika perusahaan 1 lokasi) |
+| `department` | `varchar(100)` | Departemen / divisi pengguna (wajib) |
+| `position` | `varchar(100)` | Jabatan, mis. Staff, Buyer, Manager (wajib) |
 | `role_id` | `integer` (FK → `config_role.role_id`) | Relasi ke `config_role` |
 | `status` | `varchar(20)` | `PENDING` (default), `ACTIVE`, `INACTIVE`, `REJECT` |
 | `password_hash` | `varchar(255)` | Hash password menggunakan `PasswordHasher<MasterUser>` |
