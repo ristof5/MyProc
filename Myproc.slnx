@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MyProc.Web/MyProc.Web.csproj" />
+  </Folder>
+</Solution>

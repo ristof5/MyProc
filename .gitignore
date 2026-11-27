@@ -1,0 +1,95 @@
+# ==============================================================================
+# MyProc (.NET 10 ASP.NET Core MVC + PostgreSQL) .gitignore
+# ==============================================================================
+
+## .NET Build Outputs & Caches
+bin/
+Bin/
+obj/
+Obj/
+debug/
+Debug/
+DebugPublic/
+release/
+Release/
+releases/
+Releases/
+x64/
+x86/
+ARM/
+ARM64/
+bld/
+build/
+Build/
+log/
+Log/
+logs/
+Logs/
+publish/
+artifacts/
+TestResults/
+coverage*/
+*.trx
+*.coverage
+*.coveragexml
+
+## NuGet & Package Restores
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+*.nuget.props
+*.nuget.targets
+.nuget/
+
+## Visual Studio / Rider / VS Code / Editor Files
+.vs/
+.vscode/
+.idea/
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.swp
+*.swo
+*~
+
+## ASP.NET Core Local Config & Secrets (Opsi A - Safe by Default)
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.local.json
+secrets.json
+.env
+.env.*
+!.env.example
+*.pfx
+*.key
+*.pem
+*.publishsettings
+
+## Local Runtime Logs & Temporary Files
+*.log
+*.tmp
+*.temp
+*.bak
+~$*.xlsx
+
+## MyProc Uploads & Runtime Generated Files
+src/MyProc.Web/wwwroot/uploads/*
+!src/MyProc.Web/wwwroot/uploads/.gitkeep
+
+## Database Local Files / Dumps
+*.sql.bak
+*.dump
+
+## Windows & macOS Metadata
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+.DS_Store
+.AppleDouble
+.LSOverride
