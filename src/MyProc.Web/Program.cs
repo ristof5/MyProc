@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using MyProc.Web.Data;
 using MyProc.Web.Data.Seed;
+using MyProc.Web.Domain.Entities.Master;
 using MyProc.Web.Domain.Entities.User;
 using MyProc.Web.Services.Auth;
 using MyProc.Web.Services.Interfaces;
@@ -19,6 +20,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IPasswordHasher<MasterUser>, PasswordHasher<MasterUser>>();
+builder.Services.AddScoped<IPasswordHasher<MasterVendor>, PasswordHasher<MasterVendor>>();
 builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IDashboardService, DashboardService>();

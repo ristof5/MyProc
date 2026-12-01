@@ -72,6 +72,108 @@ namespace MyProc.Web.Data.Migrations
                     b.ToTable("config_role", "public");
                 });
 
+            modelBuilder.Entity("MyProc.Web.Domain.Entities.Master.MasterVendor", b =>
+                {
+                    b.Property<int>("VendorId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("vendor_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("VendorId"));
+
+                    b.Property<string>("ActiveStatus")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasDefaultValue("PENDING")
+                        .HasColumnName("active_status");
+
+                    b.Property<DateTimeOffset?>("ApproveDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("approve_date");
+
+                    b.Property<DateTimeOffset?>("DateLastChangePassword")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("date_last_change_password");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("email");
+
+                    b.Property<bool>("FlagInitialChangePassword")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("flag_initial_change_password");
+
+                    b.Property<DateTimeOffset?>("LastLoginAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_login_at");
+
+                    b.Property<string>("ModifyBy")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("modify_by");
+
+                    b.Property<DateTimeOffset>("ModifyDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modify_date")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("password_hash");
+
+                    b.Property<string>("RVendorId")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("r_vendor_id");
+
+                    b.Property<DateTimeOffset>("RequestDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("request_date")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+                    b.Property<string>("VendorLoginCode")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("vendor_login_code");
+
+                    b.Property<string>("VendorName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("vendor_name");
+
+                    b.HasKey("VendorId")
+                        .HasName("pk_master_vendor");
+
+                    b.HasIndex("ActiveStatus")
+                        .HasDatabaseName("ix_master_vendor_active_status");
+
+                    b.HasIndex("Email")
+                        .IsUnique()
+                        .HasDatabaseName("ix_master_vendor_email");
+
+                    b.HasIndex("RVendorId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_master_vendor_r_vendor_id");
+
+                    b.HasIndex("VendorLoginCode")
+                        .IsUnique()
+                        .HasDatabaseName("ix_master_vendor_vendor_login_code");
+
+                    b.ToTable("master_vendor", "public");
+                });
+
             modelBuilder.Entity("MyProc.Web.Domain.Entities.User.MasterUser", b =>
                 {
                     b.Property<int>("UserId")
