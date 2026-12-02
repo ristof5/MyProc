@@ -34,10 +34,18 @@
                    class="app-nav-link @(currentController == "Users" ? "active" : "")">
                     <span>User Management</span>
                 </a>
-                <span class="app-nav-link disabled-soon" title="Akan hadir di Tahap 1B / Fase 2">
+                <a asp-controller="Vendors" asp-action="Index"
+                   class="app-nav-link @(currentController == "Vendors" ? "active" : "")">
                     <span>Master Vendor</span>
-                    <span class="wise-caption">1B</span>
-                </span>
+                </a>
+            }
+            else if (CurrentUser.IsInRole(RoleNames.Purchasing))
+            {
+                <div class="app-nav-label mt-3">Vendor</div>
+                <a asp-controller="Vendors" asp-action="Index"
+                   class="app-nav-link @(currentController == "Vendors" ? "active" : "")">
+                    <span>Master Vendor</span>
+                </a>
             }
 
             @if (CurrentUser.IsInRole(RoleNames.User) || CurrentUser.IsInRole(RoleNames.Master))

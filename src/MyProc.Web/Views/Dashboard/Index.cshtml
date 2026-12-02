@@ -46,10 +46,43 @@
     </div>
 }
 
+@if (Model.Role == RoleNames.Master || Model.Role == RoleNames.Purchasing)
+{
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <a asp-controller="Vendors" asp-action="Index" class="text-decoration-none text-reset">
+                <div class="wise-card h-100">
+                    <div class="wise-caption mb-1">Total Vendor Terdaftar</div>
+                    <div class="h2 wise-display-title tabular-nums mb-2">@Model.TotalVendors</div>
+                    <span class="small fw-semibold text-dark">Kelola Vendor &rarr;</span>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a asp-controller="Vendors" asp-action="Index" asp-route-status="@VendorStatus.PENDING" class="text-decoration-none text-reset">
+                <div class="wise-card h-100">
+                    <div class="wise-caption mb-1">Vendor Menunggu Persetujuan</div>
+                    <div class="h2 wise-display-title tabular-nums mb-2">@Model.PendingVendorsCount</div>
+                    <span class="wise-badge wise-badge-pending">PENDING</span>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a asp-controller="Vendors" asp-action="Index" asp-route-status="@VendorStatus.ACTIVE" class="text-decoration-none text-reset">
+                <div class="wise-card h-100">
+                    <div class="wise-caption mb-1">Vendor Aktif</div>
+                    <div class="h2 wise-display-title tabular-nums mb-2">@Model.ActiveVendorsCount</div>
+                    <span class="wise-badge wise-badge-active">ACTIVE</span>
+                </div>
+            </a>
+        </div>
+    </div>
+}
+
 <div class="wise-card">
-    <h2 class="h5 wise-section-title mb-2">Tahap 1A — User Management &amp; Autentikasi Aktif</h2>
+    <h2 class="h5 wise-section-title mb-2">Tahap 1B — User &amp; Vendor Portal Aktif</h2>
     <p class="wise-body-muted small mb-0">
-        Portal internal siap digunakan untuk login, pendaftaran akun baru (<code>PENDING</code>),
-        persetujuan oleh Super Administrator (<code>Master</code>), serta manajemen user internal.
+        Portal internal (<code>master_user</code>) dan Vendor Portal terpisah (<code>master_vendor</code> di
+        <code>Areas/VendorPortal</code>) sudah aktif. Tahap berikutnya adalah <strong>Fase 2 (Perluasan Master Data)</strong>.
     </p>
 </div>

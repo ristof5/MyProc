@@ -1,0 +1,153 @@
+@model MyProc.Web.ViewModels.Vendors.VendorIndexViewModel
+@{
+    ViewData["Title"] = "Master Vendor";
+}
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <div>
+        <h1 class="h3 wise-display-title mb-1">Master Vendor</h1>
+        <p class="wise-body-muted small mb-0">Kelola akun eksternal vendor (<code>master_vendor</code>) untuk akses Vendor Portal.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-wise-primary">+ Tambah Vendor</a>
+</div>
+
+<div class="wise-card mb-4">
+    <div class="d-flex flex-wrap gap-2 mb-3">
+        <a asp-action="Index"
+           asp-route-searchTerm="@Model.SearchTerm"
+           class="wise-filter-pill @(Model.Status is null ? "active" : "")">
+            Semua <span class="tabular-nums">(@Model.TotalCount)</span>
+        </a>
+        <a asp-action="Index"
+           asp-route-status="@VendorStatus.PENDING"
+           asp-route-searchTerm="@Model.SearchTerm"
+           class="wise-filter-pill @(Model.Status == VendorStatus.PENDING ? "active" : "")">
+            Pending <span class="tabular-nums">(@Model.PendingCount)</span>
+        </a>
+        <a asp-action="Index"
+           asp-route-status="@VendorStatus.ACTIVE"
+           asp-route-searchTerm="@Model.SearchTerm"
+           class="wise-filter-pill @(Model.Status == VendorStatus.ACTIVE ? "active" : "")">
+            Active <span class="tabular-nums">(@Model.ActiveCount)</span>
+        </a>
+        <a asp-action="Index"
+           asp-route-status="@VendorStatus.INACTIVE"
+           asp-route-searchTerm="@Model.SearchTerm"
+           class="wise-filter-pill @(Model.Status == VendorStatus.INACTIVE ? "active" : "")">
+            Inactive <span class="tabular-nums">(@Model.InactiveCount)</span>
+        </a>
+        <a asp-action="Index"
+           asp-route-status="@VendorStatus.REJECT"
+           asp-route-searchTerm="@Model.SearchTerm"
+           class="wise-filter-pill @(Model.Status == VendorStatus.REJECT ? "active" : "")">
+            Reject <span class="tabular-nums">(@Model.RejectCount)</span>
+        </a>
+    </div>
+
+    <form method="get" asp-action="Index" class="row g-2 align-items-end">
+        <input type="hidden" name="status" value="@Model.Status" />
+        <div class="col-md-9">
+            <label class="form-label fw-semibold small mb-1">Cari Kode Vendor / Nama Perusahaan / Email</label>
+            <input type="text" name="searchTerm" value="@Model.SearchTerm" class="form-control wise-input" placeholder="Contoh: VND-0001 atau PT Maju Jaya..." />
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-wise-primary flex-grow-1">Terapkan</button>
+            <a asp-action="Index" class="btn btn-wise-secondary">Reset</a>
+        </div>
+    </form>
+</div>
+
+<div class="wise-card p-0 overflow-hidden">
+    @if (Model.Vendors.Count == 0)
+    {
+        <div class="p-5 text-center wise-body-muted">
+            Belum ada data vendor yang sesuai filter.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table wise-table">
+                <thead>
+                    <tr>
+                        <th>Kode Vendor</th>
+                        <th>Nama Vendor &amp; Email</th>
+                        <th>Status</th>
+                        <th>Request / Login</th>
+                        <th class="text-end">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var vendor in Model.Vendors)
+                    {
+                        var badgeClass = vendor.ActiveStatus switch
+                        {
+                            VendorStatus.ACTIVE => "wise-badge-active",
+                            VendorStatus.PENDING => "wise-badge-pending",
+                            VendorStatus.REJECT => "wise-badge-reject",
+                            _ => "wise-badge-inactive"
+                        };
+                        <tr>
+                            <td class="tabular-nums fw-semibold">
+                                @(string.IsNullOrWhiteSpace(vendor.VendorLoginCode) ? "-" : vendor.VendorLoginCode)
+                            </td>
+                            <td>
+                                <div class="fw-semibold">@vendor.VendorName</div>
+                                <div class="wise-caption">@vendor.Email</div>
+                            </td>
+                            <td><span class="wise-badge @badgeClass">@vendor.ActiveStatus</span></td>
+                            <td class="tabular-nums small">
+                                <div>Req: @vendor.RequestDate.ToLocalTime().ToString("dd MMM yyyy")</div>
+                                <div class="wise-caption">
+                                    Login: @(vendor.LastLoginAt.HasValue ? vendor.LastLoginAt.Value.ToLocalTime().ToString("dd MMM yy HH:mm") : "Belum pernah")
+                                </div>
+                            </td>
+                            <td class="text-end">
+                                <div class="d-inline-flex flex-wrap justify-content-end gap-1">
+                                    @if (vendor.ActiveStatus == VendorStatus.PENDING)
+                                    {
+                                        <form asp-action="Approve" asp-route-id="@vendor.RVendorId" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-wise-primary btn-wise-sm"
+                                                    onclick="return confirm('Setujui vendor @vendor.VendorName menjadi ACTIVE?')">
+                                                Approve
+                                            </button>
+                                        </form>
+                                        <form asp-action="Reject" asp-route-id="@vendor.RVendorId" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-wise-danger-outline btn-wise-sm"
+                                                    onclick="return confirm('Tolak pengajuan vendor @vendor.VendorName?')">
+                                                Reject
+                                            </button>
+                                        </form>
+                                    }
+
+                                    <a asp-action="Edit" asp-route-id="@vendor.RVendorId" class="btn btn-wise-secondary btn-wise-sm">
+                                        Edit
+                                    </a>
+
+                                    <a asp-action="ResetPassword" asp-route-id="@vendor.RVendorId" class="btn btn-wise-secondary btn-wise-sm">
+                                        Reset PW
+                                    </a>
+
+                                    @if (vendor.ActiveStatus == VendorStatus.ACTIVE || vendor.ActiveStatus == VendorStatus.INACTIVE)
+                                    {
+                                        var toggleLabel = vendor.ActiveStatus == VendorStatus.ACTIVE ? "Nonaktifkan" : "Aktifkan";
+                                        var toggleClass = vendor.ActiveStatus == VendorStatus.ACTIVE ? "btn-wise-danger-outline" : "btn-wise-primary";
+                                        <form asp-action="ToggleStatus" asp-route-id="@vendor.RVendorId" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn @toggleClass btn-wise-sm"
+                                                    onclick="return confirm('@toggleLabel akun vendor @vendor.VendorName?')">
+                                                @toggleLabel
+                                            </button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

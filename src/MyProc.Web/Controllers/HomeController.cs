@@ -17,7 +17,7 @@ public class HomeController(ICurrentUserService currentUser) : Controller
 
         if (currentUser.IsInRole(RoleNames.Vendor))
         {
-            return RedirectToAction("AccessDenied", "Auth");
+            return RedirectToAction("Index", "Dashboard", new { area = "VendorPortal" });
         }
 
         return RedirectToAction("Index", "Dashboard");

@@ -1,0 +1,47 @@
+@model VendorDashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard Vendor";
+}
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <div>
+        <h1 class="h3 wise-display-title mb-1">@Model.VendorName</h1>
+        <p class="wise-body-muted small mb-0">
+            Kode Vendor: <strong>@Model.VendorLoginCode</strong> &middot; @Model.Email &middot;
+            <span class="wise-badge wise-badge-active">@Model.ActiveStatus</span>
+        </p>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="wise-card-dark h-100">
+            <div class="small opacity-75 mb-1">Vendor ID Terisolasi</div>
+            <div class="h2 fw-bold tabular-nums mb-1">#@Model.VendorId</div>
+            <div class="small text-white-50">Seluruh PO, BAST &amp; Invoice terkunci ke ID ini.</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="wise-card h-100">
+            <div class="wise-caption mb-1">Purchase Order Aktif</div>
+            <div class="h2 wise-display-title tabular-nums mb-1">0</div>
+            <div class="wise-caption">Akan aktif di Fase 4</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="wise-card h-100">
+            <div class="wise-caption mb-1">BAST &amp; Invoice</div>
+            <div class="h2 wise-display-title tabular-nums mb-1">0</div>
+            <div class="wise-caption">Akan aktif di Fase 5</div>
+        </div>
+    </div>
+</div>
+
+<div class="wise-card">
+    <h2 class="h5 wise-section-title mb-2">Tahap 1B — Vendor Portal Aktif</h2>
+    <p class="wise-body-muted small mb-0">
+        Anda login di portal khusus vendor (<code>Areas/VendorPortal</code>) dengan isolasi data berbasis
+        <code>VendorId</code> melalui <code>ICurrentUserService</code>. Login terakhir:
+        <strong>@(Model.LastLoginAt.HasValue ? Model.LastLoginAt.Value.ToLocalTime().ToString("dd MMM yyyy HH:mm") : "Sesi pertama")</strong>.
+    </p>
+</div>

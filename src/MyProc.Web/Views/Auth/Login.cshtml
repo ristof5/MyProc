@@ -46,9 +46,13 @@
 
         <button type="submit" class="btn btn-wise-primary btn-wise-lg w-100 mb-3">Masuk</button>
 
-        <div class="text-center small wise-body-muted">
+        <div class="text-center small wise-body-muted mb-2">
             Belum memiliki akun internal?
             <a asp-action="Register" class="fw-semibold text-dark text-decoration-underline">Ajukan Akun Baru</a>
+        </div>
+        <div class="text-center small wise-body-muted">
+            Anda pihak vendor eksternal?
+            <a asp-area="VendorPortal" asp-controller="Auth" asp-action="Login" class="fw-semibold text-dark text-decoration-underline">Masuk ke Vendor Portal</a>
         </div>
     </form>
 </div>

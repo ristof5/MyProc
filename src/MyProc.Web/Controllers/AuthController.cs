@@ -70,7 +70,7 @@ public class AuthController(
     [HttpGet]
     public async Task<IActionResult> Register(CancellationToken cancellationToken)
     {
-        if (currentUser.IsAuthenticated)
+        if (currentUser.IsAuthenticated && !currentUser.IsInRole(RoleNames.Vendor))
         {
             return RedirectToAction("Index", "Dashboard");
         }

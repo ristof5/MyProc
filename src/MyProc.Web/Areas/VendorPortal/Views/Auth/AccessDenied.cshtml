@@ -1,0 +1,16 @@
+@{
+    Layout = "_LayoutVendorAuth";
+    ViewData["Title"] = "Akses Ditolak";
+}
+
+<div class="wise-card auth-card text-center">
+    <span class="wise-badge wise-badge-reject mb-3">403 — Access Denied</span>
+    <h1 class="h3 wise-display-title mb-2">Akses Vendor Portal Ditolak</h1>
+    <p class="wise-body-muted small mb-4">
+        Halaman ini hanya dapat diakses oleh akun Vendor eksternal yang aktif.
+    </p>
+    <div class="d-flex flex-column gap-2">
+        <a asp-area="VendorPortal" asp-controller="Auth" asp-action="Login" class="btn btn-wise-primary">Login sebagai Vendor</a>
+        <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-wise-secondary">Kembali ke Portal Internal</a>
+    </div>
+</div>

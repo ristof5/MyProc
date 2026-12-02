@@ -35,6 +35,19 @@ public class DashboardService(
             vm.ActiveUsersCount = counts.FirstOrDefault(x => x.Status == UserStatus.ACTIVE)?.Count ?? 0;
         }
 
+        if (currentUser.IsInRole(RoleNames.Master) || currentUser.IsInRole(RoleNames.Purchasing))
+        {
+            var vendorCounts = await db.MasterVendors
+                .AsNoTracking()
+                .GroupBy(v => v.ActiveStatus)
+                .Select(g => new { Status = g.Key, Count = g.Count() })
+                .ToListAsync(cancellationToken);
+
+            vm.TotalVendors = vendorCounts.Sum(x => x.Count);
+            vm.PendingVendorsCount = vendorCounts.FirstOrDefault(x => x.Status == VendorStatus.PENDING)?.Count ?? 0;
+            vm.ActiveVendorsCount = vendorCounts.FirstOrDefault(x => x.Status == VendorStatus.ACTIVE)?.Count ?? 0;
+        }
+
         return vm;
     }
 }

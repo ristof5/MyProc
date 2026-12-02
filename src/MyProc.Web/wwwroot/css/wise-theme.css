@@ -395,6 +395,56 @@ html, body {
     color: var(--wise-negative-deep);
 }
 
+/* Vendor Portal Dark Ink Sidebar (per DESIGN_UI.md) */
+.vendor-sidebar {
+    background-color: var(--wise-ink);
+    border-right: none;
+    color: var(--wise-canvas);
+}
+
+.vendor-brand-mark,
+.vendor-brand-mark:hover {
+    color: var(--wise-canvas);
+}
+
+.vendor-nav-label {
+    color: #8f938a;
+}
+
+.vendor-nav-link {
+    color: #d6dbd1;
+}
+
+.vendor-nav-link:hover {
+    background-color: #1f221b;
+    color: var(--wise-primary);
+}
+
+.vendor-nav-link.active {
+    background-color: var(--wise-primary);
+    color: var(--wise-ink);
+}
+
+.vendor-profile-box {
+    background-color: #1a1c17;
+    border: 1px solid #2b2e26;
+    border-radius: 16px;
+}
+
+.vendor-badge-pill {
+    background-color: rgba(159, 232, 112, 0.16);
+    color: var(--wise-primary);
+}
+
+.vendor-portal-tag {
+    background-color: var(--wise-ink);
+    color: var(--wise-primary);
+}
+
+.vendor-auth-body {
+    background: linear-gradient(180deg, #161813 0%, #e8ebe6 34%);
+}
+
 @media (max-width: 991.98px) {
     .app-sidebar {
         display: none;

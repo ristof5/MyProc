@@ -1,0 +1,55 @@
+@model VendorRegisterViewModel
+@{
+    Layout = "_LayoutVendorAuth";
+    ViewData["Title"] = "Pendaftaran Akun Vendor";
+}
+
+<div class="wise-card auth-card-wide">
+    <div class="mb-4">
+        <div class="wise-brand-mark mb-3">
+            <span class="wise-brand-pill">V</span>
+            <span>MyProc Vendor</span>
+        </div>
+        <h1 class="h3 wise-display-title mb-1">Pendaftaran Akun Vendor</h1>
+        <p class="wise-body-muted small mb-0">
+            Pengajuan akun baru berstatus <strong>PENDING</strong> dan akan memperoleh Kode Login Vendor setelah disetujui tim Purchasing.
+        </p>
+    </div>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div asp-validation-summary="ModelOnly" class="alert wise-alert-danger small mb-3"></div>
+    }
+
+    <form asp-area="VendorPortal" asp-controller="Auth" asp-action="Register" method="post" novalidate>
+        <div class="row g-3">
+            <div class="col-12">
+                <label asp-for="VendorName" class="form-label fw-semibold small"></label>
+                <input asp-for="VendorName" class="form-control wise-input" placeholder="Contoh: PT Nusantara Sejahtera" />
+                <span asp-validation-for="VendorName" class="text-danger small"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="Email" class="form-label fw-semibold small"></label>
+                <input asp-for="Email" class="form-control wise-input" placeholder="pic@vendor.co.id" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Password" class="form-label fw-semibold small"></label>
+                <input asp-for="Password" class="form-control wise-input" />
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="ConfirmPassword" class="form-label fw-semibold small"></label>
+                <input asp-for="ConfirmPassword" class="form-control wise-input" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+            </div>
+        </div>
+
+        <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
+            <button type="submit" class="btn btn-wise-primary btn-wise-lg flex-grow-1">Kirim Pendaftaran Vendor</button>
+            <a asp-area="VendorPortal" asp-controller="Auth" asp-action="Login" class="btn btn-wise-secondary btn-wise-lg text-center">Kembali ke Login</a>
+        </div>
+    </form>
+</div>

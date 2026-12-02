@@ -1,0 +1,101 @@
+@inject MyProc.Web.Services.Interfaces.ICurrentUserService CurrentUser
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? string.Empty;
+}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Vendor Portal MyProc</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/wise-theme.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="app-sidebar vendor-sidebar">
+            <a asp-area="VendorPortal" asp-controller="Dashboard" asp-action="Index" class="wise-brand-mark vendor-brand-mark mb-4 px-2">
+                <span class="wise-brand-pill">V</span>
+                <span>MyProc Vendor</span>
+            </a>
+
+            <div class="app-nav-label vendor-nav-label">Vendor Portal</div>
+            <a asp-area="VendorPortal" asp-controller="Dashboard" asp-action="Index"
+               class="app-nav-link vendor-nav-link @(currentController == "Dashboard" ? "active" : "")">
+                <span>Dashboard</span>
+            </a>
+
+            <div class="app-nav-label vendor-nav-label mt-3">Transaksi</div>
+            <span class="app-nav-link vendor-nav-link disabled-soon" title="Fase 4">
+                <span>Purchase Order</span>
+                <span class="wise-caption">Fase 4</span>
+            </span>
+            <span class="app-nav-link vendor-nav-link disabled-soon" title="Fase 5">
+                <span>BAST Online</span>
+                <span class="wise-caption">Fase 5</span>
+            </span>
+            <span class="app-nav-link vendor-nav-link disabled-soon" title="Fase 5">
+                <span>Invoice</span>
+                <span class="wise-caption">Fase 5</span>
+            </span>
+
+            <div class="app-nav-label vendor-nav-label mt-3">Akun</div>
+            <a asp-area="VendorPortal" asp-controller="Auth" asp-action="ChangePassword"
+               class="app-nav-link vendor-nav-link @(currentController == "Auth" && currentAction == "ChangePassword" ? "active" : "")">
+                <span>Ubah Password</span>
+            </a>
+
+            <div class="mt-auto pt-4 px-2">
+                <div class="vendor-profile-box p-3">
+                    <div class="fw-semibold small text-white">@CurrentUser.FullName</div>
+                    <div class="small text-white-50 text-truncate">@CurrentUser.Email</div>
+                    <div class="mt-2">
+                        <span class="wise-badge vendor-badge-pill">Vendor #@CurrentUser.VendorId</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="app-main">
+            <header class="app-topbar d-flex align-items-center justify-content-between gap-3">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="fw-semibold d-lg-none">MyProc Vendor</span>
+                    <span class="wise-badge vendor-portal-tag">External Vendor Portal</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <a asp-area="VendorPortal" asp-controller="Auth" asp-action="ChangePassword" class="btn btn-wise-secondary btn-sm px-3 py-2">
+                        Ubah Password
+                    </a>
+                    <form asp-area="VendorPortal" asp-controller="Auth" asp-action="Logout" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-wise-outline btn-sm px-3 py-2">Logout</button>
+                    </form>
+                </div>
+            </header>
+
+            <main class="app-content">
+                @if (TempData["SuccessMessage"] is string successMsg)
+                {
+                    <div class="alert wise-alert-success mb-4" role="alert">@successMsg</div>
+                }
+                @if (TempData["WarningMessage"] is string warnMsg)
+                {
+                    <div class="alert wise-alert-warning mb-4" role="alert">@warnMsg</div>
+                }
+                @if (TempData["ErrorMessage"] is string errorMsg)
+                {
+                    <div class="alert wise-alert-danger mb-4" role="alert">@errorMsg</div>
+                }
+
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
